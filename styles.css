@@ -1,0 +1,163 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 10px 30px;
+  border-bottom: 1px solid #e0e0e0;
+
+  background-color: #ffffff;
+}
+
+/* Logo */
+.logo img {
+  width: 50px;
+  height: auto;
+  cursor: pointer;
+}
+
+/* Nav items */
+.nav-items ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+
+  margin: 0;
+  padding: 0;
+}
+
+.nav-items ul li {
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #333;
+}
+
+/* Hover effect */
+.nav-items ul li:hover {
+  color: #ff5a5f;
+}
+
+/* Body container */
+.body {
+  padding: 20px 30px;
+  background-color: #f8f8f8;
+  min-height: 100vh;
+}
+
+/* Search bar */
+.search {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.search input {
+  padding: 8px 12px;
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline: none;
+}
+
+.search button {
+  padding: 8px 16px;
+  background-color: #ff5a5f;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.search button:hover {
+  background-color: #e0484d;
+}
+
+/* Cards container */
+.res-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Individual restaurant card */
+.res-card {
+  width: 250px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect */
+.res-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 16px rgba(14, 14, 14, 0.15);
+}
+
+/* Image */
+.res-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Text */
+.res-card h3 {
+  margin: 10px 0 5px;
+  font-size: 18px;
+}
+
+.res-card p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 20px 30px;
+  background-color: #f1f1f1;
+  border-top: 1px solid #ddd;
+  margin-top: 40px;
+}
+
+/* Address section */
+.address h4 {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+
+.address p {
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Links section */
+.links {
+  display: flex;
+  gap: 20px;
+}
+
+.links li {
+  list-style: none;
+}
+
+.links a {
+  text-decoration: none;
+  font-size: 14px;
+  color: #333;
+  transition: color 0.2s ease;
+}
+
+.links a:hover {
+  color: #ff5a5f;
+}

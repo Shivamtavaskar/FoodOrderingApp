@@ -1,0 +1,24 @@
+{
+  "name": "namste-js",
+  "version": "1.0.0",
+  "description": "This is namste react",
+  "scripts": {
+    "test": "jest",
+    "build": "parcel build index.html",
+    "start": "parcel index.html"
+  },
+  "author": "shivam",
+  "license": "ISC",
+  "devDependencies": {
+    "parcel": "^2.16.3"
+  },
+  "dependencies": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "browserslist": [
+    "last 10 Chrome version",
+    "last 10 Firefox version",
+    "last 10 Safari version"
+  ]
+}
