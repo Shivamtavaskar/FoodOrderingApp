@@ -14,7 +14,8 @@
   },
   "dependencies": {
     "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "react-dom": "^19.2.3",
+    "react-router-dom": "^6.21.3"
   },
   "browserslist": [
     "last 10 Chrome version",

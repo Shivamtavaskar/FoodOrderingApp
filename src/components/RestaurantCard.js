@@ -1,15 +1,16 @@
-const RestaurantCard = (props) => {
-  const { name, cuisines, rating, deliveryTime, costForTwo, image } =
-    props.resObj;
+import { Link } from "react-router-dom";
+
+const RestaurantCard = ({ resObj }) => {
+  const { id, name, image, rating } = resObj;
+
   return (
-    <div className="res-card">
-      <img src={image} alt="res-logo" />
-      <h3>{name}</h3>
-      <h4>{cuisines.join(", ")}</h4>
-      <h4>{rating} ⭐</h4>
-      <h4>{deliveryTime} ⏰</h4>
-      <h4>{costForTwo} 💰</h4>
-    </div>
+    <Link to={`/restaurant/${id}`} className="card-link">
+      <div className="res-card">
+        <img alt={name} />
+        <h3>{name}</h3>
+        <h4>{rating} ⭐</h4>
+      </div>
+    </Link>
   );
 };
 
