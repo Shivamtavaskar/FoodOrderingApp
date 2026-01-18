@@ -54,6 +54,7 @@ const appRouter = createBrowserRouter([
         path: "/restaurant/:id",
         element: <RestaurantMenu />,
       },
+      
     ],
     errorElement: <Error />,
   },
