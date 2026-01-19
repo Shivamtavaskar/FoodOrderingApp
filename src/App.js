@@ -1,27 +1,35 @@
-import React, { lazy, Suspense } from "react";
+import React, { lazy, Suspense, useState } from "react";
 import ReactDOM from "react-dom/client";
-import Header from "./components/Header"
+import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
+
+import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Body from "./components/Body";
-import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
 import Error from "./components/Error";
 import About from "./components/About";
-import RestaurantMenu from "./components/RestaurantMenu"
-import Contact from "./components/Contact"; 
-import Grocery from "./components/Grocery";
+import RestaurantMenu from "./components/RestaurantMenu";
+import Contact from "./components/Contact";
 import Shimmer from "./components/Shimmer";
+import UserContext from "./utils/UserContext";
+
+// ✅ Correct lazy loading
+const Grocery = lazy(() => import("./components/Grocery"));
 
 
-const Grocery = lazy(()=>{
-    import("./components/Grocery")
-})
 const AppLayout = () => {
+
+  const [user, setUser] = useState({
+    name : "shivam",
+    email : "shivam@gmail.com"
+  })
   return (
-    <div className="app">
-      <Header />
-      <Outlet />
-      <Footer/>
-    </div>
+    <>
+      <UserContext.Provider value= {{user, setUser}}>
+        <Header />
+        <Outlet />
+        <Footer />
+      </UserContext.Provider>
+    </>
   );
 };
 
@@ -41,7 +49,7 @@ const appRouter = createBrowserRouter([
       {
         path: "/grocery",
         element: (
-          <Suspense fallback = {<Shimmer/>}>
+          <Suspense fallback={<Shimmer />}>
             <Grocery />
           </Suspense>
         ),
@@ -54,12 +62,10 @@ const appRouter = createBrowserRouter([
         path: "/restaurant/:id",
         element: <RestaurantMenu />,
       },
-      
     ],
     errorElement: <Error />,
   },
-]); 
+]);
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(<RouterProvider router = {appRouter}/>);
-    
+root.render(<RouterProvider router={appRouter} />);

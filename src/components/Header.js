@@ -1,46 +1,65 @@
 import { Link } from "react-router-dom";
-import {LOGO_URL} from "../utils/constants";
-import { useState } from "react";
+import { LOGO_URL } from "../utils/constants";
+import { useState, useContext } from "react";
+import UserContext from "../utils/UserContext";
 
 const Login = "Login";
 const LogOut = "LogOut";
 
 const Header = () => {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  const[isLoggedIn, setIsLoggedIn] = useState(false);
+  const {user} = useContext(UserContext)
+
   return (
-    <div className="header">
-      <div className="logo">
-        <img src={LOGO_URL} alt="logo" />
-      </div>
+    <header className="w-full bg-white shadow-md">
+      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+        {/* Logo */}
+        <div className="flex items-center">
+          <img
+            src={LOGO_URL}
+            alt="logo"
+            className="h-12 w-auto object-contain"
+          />
+        </div>
 
-      <div className="nav-items">
-        <ul>
-          <li>
-            <Link to="/">Home</Link>
-          </li>
-          <li>
-            <Link to="/about">About</Link>
-          </li>
-          <li>
-            <Link to="contact">Contact</Link>
-          </li>
-          <li>
-            <Link to="grocery">Grocery</Link>
-          </li>
-          <li>Cart</li>
-          <button
-            className="login-btn"
-            onClick={() => {
-              if (isLoggedIn) setIsLoggedIn(false);
-              else setIsLoggedIn(true);
-            }}
-          >
-            {isLoggedIn ? LogOut : Login}
-          </button>
-        </ul>
+        {/* Navigation */}
+        <nav>
+          <ul className="flex items-center space-x-6 text-gray-700 font-medium">
+            <li className="hover:text-blue-600 transition">
+              <Link to="/">Home</Link>
+            </li>
+
+            <li className="hover:text-blue-600 transition">
+              <Link to="/about">About</Link>
+            </li>
+
+            <li className="hover:text-blue-600 transition">
+              <Link to="/contact">Contact</Link>
+            </li>
+
+            <li className="hover:text-blue-600 transition">
+              <Link to="/grocery">Grocery</Link>
+            </li>
+
+            <li className="hover:text-blue-600 transition cursor-pointer">
+              Cart
+            </li>
+            <li className="hover:text-blue-600 transition cursor-pointer">
+              {user.name}
+            </li>
+
+            {/* Login / Logout Button */}
+            <button
+              className="ml-4 px-4 py-2 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition"
+              onClick={() => setIsLoggedIn(!isLoggedIn)}
+            >
+              {isLoggedIn ? LogOut : Login}
+            </button>
+          </ul>
+        </nav>
       </div>
-    </div>
+    </header>
   );
 };
 
