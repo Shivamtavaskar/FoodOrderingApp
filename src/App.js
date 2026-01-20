@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useState } from "react";
 import ReactDOM from "react-dom/client";
 import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
-
+import { Provider } from "react-redux";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Body from "./components/Body";
@@ -11,7 +11,8 @@ import RestaurantMenu from "./components/RestaurantMenu";
 import Contact from "./components/Contact";
 import Shimmer from "./components/Shimmer";
 import UserContext from "./utils/UserContext";
-
+import store from "./utils/store";
+import Cart from "./components/Cart";
 // ✅ Correct lazy loading
 const Grocery = lazy(() => import("./components/Grocery"));
 
@@ -24,11 +25,13 @@ const AppLayout = () => {
   })
   return (
     <>
-      <UserContext.Provider value= {{user, setUser}}>
-        <Header />
-        <Outlet />
-        <Footer />
-      </UserContext.Provider>
+      <Provider store={store}>
+        <UserContext.Provider value={{ user, setUser }}>
+          <Header />
+          <Outlet />
+          <Footer />
+        </UserContext.Provider>
+      </Provider>
     </>
   );
 };
@@ -57,6 +60,10 @@ const appRouter = createBrowserRouter([
       {
         path: "/contact",
         element: <Contact />,
+      },
+      {
+        path : "/cart",
+        element : <Cart/>
       },
       {
         path: "/restaurant/:id",

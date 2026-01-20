@@ -1,9 +1,13 @@
 import { useParams } from "react-router-dom";
 import useRestaurantData from "../utils/useRestaurantData";
+import { useDispatch } from "react-redux";
+import { addItem, decreaseItem, increaseItem} from "../utils/CartSlice";
 
 const RestaurantMenu = () => {
   const { id } = useParams();
   const resInfo = useRestaurantData(id);
+
+  const dispatch = useDispatch();
 
   if (!resInfo) {
     return (
@@ -53,6 +57,27 @@ const RestaurantMenu = () => {
             >
               <span className="text-gray-800 font-medium">{dish.name}</span>
               <span className="text-gray-700 font-semibold">₹{dish.price}</span>
+              <button onClick={() => dispatch(decreaseItem({ id: dish.id }))}>
+                -
+              </button>
+
+              <button
+                onClick={() =>
+                  dispatch(
+                    addItem({
+                      id: dish.id,
+                      name: dish.name,
+                      price: dish.price,
+                    }),
+                  )
+                }
+              >
+                Add
+              </button>
+
+              <button onClick={() => dispatch(increaseItem({ id: dish.id }))}>
+                +
+              </button>
             </li>
           ))}
         </ul>

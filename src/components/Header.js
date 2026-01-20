@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { LOGO_URL } from "../utils/constants";
 import { useState, useContext } from "react";
-import UserContext from "../utils/UserContext";
+import { useSelector } from "react-redux";
 
 const Login = "Login";
 const LogOut = "LogOut";
@@ -9,7 +9,7 @@ const LogOut = "LogOut";
 const Header = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  const {user} = useContext(UserContext)
+  const num = useSelector(state => state.items)
 
   return (
     <header className="w-full bg-white shadow-md">
@@ -43,10 +43,7 @@ const Header = () => {
             </li>
 
             <li className="hover:text-blue-600 transition cursor-pointer">
-              Cart
-            </li>
-            <li className="hover:text-blue-600 transition cursor-pointer">
-              {user.name}
+              <Link to="/cart">Cart : {num}</Link>
             </li>
 
             {/* Login / Logout Button */}
